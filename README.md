@@ -12,9 +12,12 @@ It is written for any technical reader. The deck shows little on purpose; the no
 
 | | English | Portuguese |
 |---|---|---|
-| **Deck** (42 slides, in Marp) | [`slides/en/testing.md`](slides/en/testing.md) | [`slides/pt-BR/testing.md`](slides/pt-BR/testing.md) |
+| **Deck to download** (42 slides) | [PDF](https://github.com/JoaoBerlese/automated-testing-presentation/releases/latest/download/testing-en.pdf) · [PPTX](https://github.com/JoaoBerlese/automated-testing-presentation/releases/latest/download/testing-en.pptx) | [PDF](https://github.com/JoaoBerlese/automated-testing-presentation/releases/latest/download/testing-pt-BR.pdf) · [PPTX](https://github.com/JoaoBerlese/automated-testing-presentation/releases/latest/download/testing-pt-BR.pptx) |
+| **Deck source** (Marp) | [`slides/en/testing.md`](slides/en/testing.md) | [`slides/pt-BR/testing.md`](slides/pt-BR/testing.md) |
 | **Notebook** (the deck in depth) | [`notebook/en/`](notebook/en/README.md) | [`notebook/pt-BR/`](notebook/pt-BR/README.md) |
 | **Glossary** | [`glossary.md`](notebook/en/glossary.md) | [`glossary.md`](notebook/pt-BR/glossary.md) |
+
+The PDF is for reading. The PPTX is for presenting: each slide is an image, with the presenter notes included.
 
 | Act | Slides | Notebook |
 |---|---|---|

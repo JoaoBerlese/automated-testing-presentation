@@ -12,9 +12,12 @@ Um adendo sobre **firmware embarcado** vem na próxima versão.
 
 | | Português | Inglês |
 |---|---|---|
-| **Deck** (42 slides, em Marp) | [`slides/pt-BR/testing.md`](slides/pt-BR/testing.md) | [`slides/en/testing.md`](slides/en/testing.md) |
+| **Deck para baixar** (42 slides) | [PDF](https://github.com/JoaoBerlese/automated-testing-presentation/releases/latest/download/testing-pt-BR.pdf) · [PPTX](https://github.com/JoaoBerlese/automated-testing-presentation/releases/latest/download/testing-pt-BR.pptx) | [PDF](https://github.com/JoaoBerlese/automated-testing-presentation/releases/latest/download/testing-en.pdf) · [PPTX](https://github.com/JoaoBerlese/automated-testing-presentation/releases/latest/download/testing-en.pptx) |
+| **Fonte do deck** (Marp) | [`slides/pt-BR/testing.md`](slides/pt-BR/testing.md) | [`slides/en/testing.md`](slides/en/testing.md) |
 | **Caderno** (o deck em profundidade) | [`notebook/pt-BR/`](notebook/pt-BR/README.md) | [`notebook/en/`](notebook/en/README.md) |
 | **Glossário** | [`glossary.md`](notebook/pt-BR/glossary.md) | [`glossary.md`](notebook/en/glossary.md) |
+
+O PDF é para ler. O PPTX é para apresentar: cada slide é uma imagem, com as notas do apresentador incluídas.
 
 | Ato | Slides | Caderno |
 |---|---|---|
