@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Previews the deck in the browser, with automatic reload.
+# Usage: bin/serve [en|pt-BR]   (default: pt-BR)   → open http://localhost:8080
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+exec npx --yes -p node@24 -p @marp-team/marp-cli@4.5.1 -- marp --server "slides/${1:-pt-BR}/"

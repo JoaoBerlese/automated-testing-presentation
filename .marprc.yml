@@ -1,0 +1,5 @@
+allowLocalFiles: true
+html: true
+themeSet:
+  - ./themes/fonts.css
+  - ./themes/testing.css

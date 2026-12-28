@@ -1,0 +1,310 @@
+/* @theme testing */
+@import 'default';
+@import 'fonts';
+
+/*
+ * Theme of the "Automated testing" deck, for both languages.
+ * How to use it (which color, which component, which size) is in design/guide.md.
+ * PDF rules (Evince/poppler): solid colors, no linear-gradient with rgba,
+ * flex instead of grid, no remote images.
+ * Variable and class names are in Portuguese; the guide says what each one is for.
+ */
+
+:root {
+  /* base */
+  --papel: #F7F6F2;       /* background */
+  --branco: #FFFFFF;      /* card background */
+  --tinta: #1E2328;       /* text; background of the dividers */
+  --suave: #59616B;       /* supporting text, neutral arrows */
+  --linha: #D9D6CE;       /* borders and rules */
+  --azul: #1F4E79;        /* main color: titles, headers, boxes */
+  --cobre: #9A5522;       /* accent color: eyebrow, the second subject */
+  /* pyramid layers: only for the level of the test */
+  --unit: #0E7490;        /* teal */
+  --integ: #6B4BA3;       /* purple */
+  --e2e: #A3246B;         /* magenta */
+  /* result: only for pass, fail and caution */
+  --ok: #2E7D4F;
+  --falha: #B83B2A;
+  --aviso: #8F5F00;
+  /* embedded addendum */
+  --pcb: #1B5E3B;
+  /* code */
+  --codigo-bg: #1E2328;
+  --codigo-fg: #E8E6E1;
+}
+
+section {
+  background-color: var(--papel);
+  color: var(--tinta);
+  font-family: "Deck Sans", "Deck Mono", "Noto Sans", sans-serif;
+  font-size: 28px;
+  line-height: 1.4;
+  padding: 52px 72px 60px;
+  align-content: start; /* the title always starts in the same place */
+}
+section * { box-sizing: border-box; }
+
+section h1 {
+  font-size: 1.9em;
+  line-height: 1.08;
+  color: var(--azul);
+  margin: 0 0 .42em;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+section h2 {
+  font-size: 1.15em;
+  color: var(--suave);
+  font-weight: 600;
+  margin: 0 0 .3em;
+}
+section p { margin: .3em 0; }
+section strong { color: var(--azul); font-weight: 700; }
+section em { color: var(--suave); }
+section a { color: var(--azul); }
+section::after { color: var(--suave); font-size: .5em; }
+
+/* ---- fixed texts on the slide ---- */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: .5em;
+  font-weight: 700;
+  color: var(--cobre);
+  margin-bottom: .6em;
+}
+.lead {
+  font-size: .78em;
+  color: var(--suave);
+  margin-top: .8em;
+}
+.fonte {
+  position: absolute;
+  bottom: 24px;
+  left: 72px;
+  right: 140px;
+  font-size: .46em;
+  line-height: 1.4;
+  color: var(--suave);
+}
+
+/* ---- code ---- */
+section code {
+  font-family: "Deck Mono", "DejaVu Sans Mono", monospace;
+  font-size: .85em;
+  background: #ECE9E1;
+  color: var(--tinta);
+  padding: .05em .3em;
+  border-radius: 4px;
+}
+section pre {
+  background: var(--codigo-bg);
+  color: var(--codigo-fg);
+  border-radius: 10px;
+  padding: .9em 1.1em;
+  font-size: .68em;
+  line-height: 1.45;
+  margin: 0;
+}
+section pre code { background: transparent; color: inherit; padding: 0; font-size: 1em; }
+/* syntax highlighting for the dark background (the default theme assumes a light one) */
+section pre code .hljs-keyword,
+section pre code .hljs-meta { color: #FF7B72; }
+section pre code .hljs-string,
+section pre code .hljs-regexp { color: #A5D6FF; }
+section pre code .hljs-number,
+section pre code .hljs-literal,
+section pre code .hljs-attr,
+section pre code .hljs-property { color: #79C0FF; }
+section pre code .hljs-title,
+section pre code .hljs-title.function_,
+section pre code .hljs-title.class_ { color: #D2A8FF; }
+section pre code .hljs-built_in,
+section pre code .hljs-type,
+section pre code .hljs-params { color: #FFA657; }
+section pre code .hljs-comment { color: #A3ABB4; }
+section pre code .hljs-deletion { color: #FFB4AB; background: transparent; }
+section pre code .hljs-addition { color: #9BE0B4; background: transparent; }
+
+/* ---- table: always full width ---- */
+section table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .76em;
+  line-height: 1.35;
+  margin: 0;
+}
+section table thead tr th,
+section table tbody tr td {
+  text-align: left;
+  padding: .58em .8em;
+  border: none;
+}
+section table thead tr th { background: var(--azul); color: #fff; font-weight: 700; }
+section table tbody tr,
+section table tbody tr td { background: var(--branco); }
+section table tbody tr td { border-bottom: 1px solid var(--linha); }
+
+/* ---- cards: .colunas (columns with bullets), .atos (map), .fluxo (flow) ---- */
+.colunas, .atos, .fluxo { display: flex; gap: 20px; }
+.colunas + .colunas, .colunas + table, .fluxo + table, pre + .fluxo, pre + .colunas { margin-top: 20px; }
+section pre + svg.desenho { margin-top: 20px; }
+.lead + table, .lead + .colunas { margin-top: 18px; }
+section svg.desenho + .colunas { margin-top: 14px; }
+.atos { flex-wrap: wrap; }
+.colunas .col,
+.atos .ato-card,
+.fluxo .passo {
+  flex: 1 1 0;
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-top: 6px solid var(--azul);
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: .72em;
+  line-height: 1.42;
+}
+.atos .ato-card { flex: 1 1 30%; min-height: 186px; }
+.colunas .col h3,
+.atos .ato-card b,
+.fluxo .passo b {
+  display: block;
+  margin: 0 0 .3em;
+  font-size: 1.2em;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--azul);
+}
+.colunas .col p { margin: .45em 0; }
+.colunas .col svg { display: block; margin: 8px 0 10px; }
+.colunas .col ul { margin: 0; padding-left: 1.1em; }
+.colunas .col li { margin: .3em 0; color: var(--tinta); font-weight: 400; }
+.fluxo { align-items: stretch; gap: 10px; }
+.fluxo .passo { text-align: center; }
+.fluxo .seta { align-self: center; font-size: 1.3em; color: var(--suave); }
+
+/* card color: one name for every kind of card */
+.colunas .cobre, .atos .cobre, .fluxo .cobre { border-top-color: var(--cobre); }
+.colunas .cobre h3, .atos .cobre b, .fluxo .cobre b { color: var(--cobre); }
+.colunas .unit { border-top-color: var(--unit); }
+.colunas .unit h3 { color: var(--unit); }
+.colunas .integ { border-top-color: var(--integ); }
+.colunas .integ h3 { color: var(--integ); }
+.colunas .e2e { border-top-color: var(--e2e); }
+.colunas .e2e h3 { color: var(--e2e); }
+.fluxo .ok { border-top-color: var(--ok); }
+.fluxo .ok b { color: var(--ok); }
+.fluxo .falha { border-top-color: var(--falha); }
+.fluxo .falha b { color: var(--falha); }
+.atos .pcb { border-top-color: var(--pcb); }
+.atos .pcb b { color: var(--pcb); }
+.atos .futuro { border-top-color: var(--suave); }
+.atos .futuro,
+.atos .futuro b { color: var(--suave); }
+
+/* ---- caixa (box): a remark beside the content ---- */
+.caixa {
+  margin-top: 20px;
+  border-left: 6px solid var(--azul);
+  background: var(--branco);
+  padding: 12px 20px;
+  font-size: .7em;
+  line-height: 1.42;
+}
+.caixa.cuidado { border-left-color: var(--aviso); }
+.caixa.cuidado > strong:first-child { color: var(--aviso); }
+
+/* ---- tag: the name of the layer, always in its color ---- */
+.tag {
+  display: inline-block;
+  color: #fff;
+  background: var(--suave);
+  font-weight: 700;
+  font-size: .86em;
+  line-height: 1.5;
+  padding: 0 .7em;
+  border-radius: 1em;
+}
+.tag.unit { background: var(--unit); }
+.tag.integ { background: var(--integ); }
+.tag.e2e { background: var(--e2e); }
+.tag.contract { background: var(--cobre); }
+section.tabela table { font-size: .73em; }
+section.tabela td:first-child, section.tabela th { white-space: nowrap; }
+section.junta td { white-space: nowrap; }
+
+/* ---- bar: how much of a whole ---- */
+.barra-parte { height: 14px; border-radius: 7px; background: #ECE9E1; margin: 8px 0 12px; }
+.barra-parte span { display: block; height: 14px; border-radius: 7px; background: var(--azul); }
+
+/* ---- desenho (drawing): SVG at the usable width (1136), colored by class ---- */
+section svg.desenho { display: block; fill: var(--tinta); font-family: "Deck Sans", "Deck Mono", "Noto Sans", sans-serif; }
+.desenho .mono { font-family: "Deck Mono", "DejaVu Sans Mono", monospace; }
+.desenho .b { font-weight: 700; }
+.desenho .m { text-anchor: middle; }
+.desenho .e { text-anchor: end; }
+.desenho .f-papel { fill: var(--papel); }
+.desenho .f-branco { fill: #fff; }
+.desenho .f-tinta { fill: var(--tinta); }
+.desenho .f-suave { fill: var(--suave); }
+.desenho .f-claro { fill: #C9CDD2; }
+.desenho .f-linha { fill: var(--linha); }
+.desenho .f-azul { fill: var(--azul); }
+.desenho .f-cobre { fill: var(--cobre); }
+.desenho .f-unit { fill: var(--unit); }
+.desenho .f-integ { fill: var(--integ); }
+.desenho .f-e2e { fill: var(--e2e); }
+.desenho .f-ok { fill: var(--ok); }
+.desenho .f-falha { fill: var(--falha); }
+.desenho .cartao { fill: #fff; stroke: var(--linha); stroke-width: 1.5; }
+.desenho .traco { fill: none; stroke: var(--suave); stroke-width: 2.5; }
+.desenho .s-azul { stroke: var(--azul); }
+.desenho .s-cobre { stroke: var(--cobre); }
+.desenho .s-falha { stroke: var(--falha); }
+.desenho .s-ok { stroke: var(--ok); }
+.desenho .s-linha { stroke: var(--linha); }
+
+/* ---- small drawing with text beside it ---- */
+.diagrama { display: flex; align-items: center; gap: 36px; }
+.diagrama svg { flex: 0 0 auto; }
+.diagrama .legenda { font-size: .78em; line-height: 1.42; }
+.diagrama .legenda p { margin: 0 0 .8em; }
+
+/* ---- title, ato (act) and fecho (closing): dark background, text in the middle ---- */
+section.title, section.ato, section.fecho {
+  background-color: var(--tinta);
+  color: var(--papel);
+  align-content: safe center;
+  padding-left: 96px;
+}
+section.title h1, section.ato h1, section.fecho h1 { color: #fff; }
+section.title h1 { font-size: 2.4em; margin-bottom: .25em; }
+section.title h2 { color: #C9CDD2; font-weight: 600; }
+section.title .eyebrow, section.ato .numero { color: #E0A06A; }
+section.title .barra { display: flex; gap: 10px; margin-top: 1.4em; }
+section.title .barra span { display: block; height: 10px; border-radius: 5px; }
+/* on the dark background, the layers in a lighter tone */
+section.title .barra .unit { width: 240px; background: #2FA3BF; }
+section.title .barra .integ { width: 150px; background: #9C7FD1; }
+section.title .barra .e2e { width: 70px; background: #D45A9C; }
+section.ato .numero { font-size: 4.2em; font-weight: 800; line-height: 1; }
+section.ato h1 { font-size: 2em; margin-top: .2em; }
+section.ato p { color: #C9CDD2; font-size: .85em; }
+section.ato::after { color: #9AA1A9; }
+section.fecho { text-align: center; padding-left: 72px; }
+section.fecho h1 { font-size: 2.2em; }
+section.fecho p { color: #C9CDD2; line-height: 1.6; }
+section.fecho p strong { color: #E0A06A; }
+
+/* ---- embarcado (embedded): the addendum has the color of the board ---- */
+section.embarcado { border-left: 14px solid var(--pcb); }
+section.embarcado h1,
+section.embarcado .eyebrow { color: var(--pcb); }
+section.embarcado strong { color: var(--cobre); }
+
+/* ---- codigo (code): a slide centered on code ---- */
+section.codigo pre { font-size: .7em; }
+section.codigo.junta pre { font-size: .61em; padding: .8em 1.1em; }
+section.codigo .passo { padding: 12px 16px; }

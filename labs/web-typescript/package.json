@@ -1,0 +1,19 @@
+{
+  "name": "lab-web-typescript",
+  "private": true,
+  "type": "module",
+  "description": "Lab for the deck: Python's round in TypeScript, tested with Vitest and with mutation testing (Stryker).",
+  "scripts": {
+    "test": "vitest run",
+    "mutation:weak": "stryker run stryker.weak.config.json",
+    "mutation:strong": "stryker run stryker.strong.config.json",
+    "coverage:weak": "vitest run --config vitest.weak.config.ts --coverage --coverage.include=src --coverage.reporter=text"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "10.3.0",
+    "@stryker-mutator/vitest-runner": "10.3.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "4.11.1",
+    "vitest": "5.1.2"
+  }
+}

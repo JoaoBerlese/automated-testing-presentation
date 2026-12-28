@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Exports the decks to HTML, PDF and PPTX in build/.
+# Usage: bin/build [en|pt-BR]   (default: both languages)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+LANGS=("$@")
+if [ $# -eq 0 ]; then LANGS=(en pt-BR); fi
+OUT="build"
+# Node 24 + Marp CLI 4.5.1, pinned and fetched on demand (independent of the local Node).
+MARP=(npx --yes -p node@24 -p @marp-team/marp-cli@4.5.1 -- marp)
+# Important: when stdin is not a terminal, Marp tries to read Markdown from it and
+# hangs waiting. That is why every call redirects </dev/null.
+
+# Chrome, used to export PDF/PPTX (adjust the path if needed).
+export CHROME_PATH="${CHROME_PATH:-/usr/bin/google-chrome}"
+
+mkdir -p "$OUT"
+
+for lang in "${LANGS[@]}"; do
+  echo "→ $lang: HTML, PDF and PPTX"
+  deck="slides/$lang/testing.md"
+  "${MARP[@]}" "$deck" --html -o "$OUT/testing-$lang.html" </dev/null
+  # Marp does not warn when the theme loses the embedded fonts, and the system font hides it.
+  if ! grep -q 'data:font/woff2' "$OUT/testing-$lang.html"; then
+    echo "✗ $lang: the embedded fonts are missing (see the @import in themes/testing.css)" >&2; exit 1
+  fi
+  "${MARP[@]}" "$deck" --pdf --allow-local-files -o "$OUT/testing-$lang.pdf" </dev/null
+  "${MARP[@]}" "$deck" --pptx --allow-local-files -o "$OUT/testing-$lang.pptx" </dev/null
+done
+
+echo "✓ Done. Files in $OUT/"

@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Compares the Portuguese and English versions and reports where they have drifted apart.
+
+Slide by slide: classes, numbers, drawings, code (without comments), table rows and
+number of notes. In the notebook: the pointers in the notes and, file by file,
+headings, numbers, links, highlighted blocks and table rows.
+
+It cannot judge meaning: that is still a human review.
+
+Usage: bin/compare   (exits with 1 if there is any difference)
+"""
+import re
+import sys
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PT, EN = ROOT / "notebook/pt-BR", ROOT / "notebook/en"
+errors, warnings = [], []
+
+
+def slides(lang):
+    s = (ROOT / "slides" / lang / "testing.md").read_text(encoding="utf-8")
+    return s[s.index("\n---\n", 4) + 5:].split("\n---\n")
+
+
+def split_notes(slide):
+    i = slide.rindex("<!--")
+    return slide[:i], slide[i:]
+
+
+def numbers(t):
+    t = re.sub(r"\banos (\d0)\b", r"19\1", t)  # "anos 90" = "1990s"
+    return Counter(re.findall(r"\d+", t))
+
+
+def code(t):
+    blocks = re.findall(r"```\w*\n(.*?)```", t, re.S)
+    return [re.sub(r"[ \t]*//.*", "", b) for b in blocks]
+
+
+def count(pattern, t):
+    return len(re.findall(pattern, t, re.M))
+
+
+def check(where, what, pt, en):
+    if pt != en:
+        if isinstance(pt, Counter):
+            pt, en = dict(pt - en), dict(en - pt)
+        errors.append(f"{where}: {what}: pt {pt} × en {en}")
+
+
+def warn_missing(path):
+    w = f"{path.relative_to(ROOT)} does not exist yet"
+    if w not in warnings:
+        warnings.append(w)
+
+
+def slug(heading):
+    t = heading.strip().lower().replace("×", "x").replace("`", "")
+    t = unicodedata.normalize("NFD", t)
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", t).strip())
+
+
+def headings(path):
+    t = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.S)
+    return re.findall(r"^(#+) (.*)$", t, re.M)
+
+
+POINTER = {"pt-BR": r"^Caderno: notebook/pt-BR/([\w.-]+)(?:#(\S+))?.*$",
+           "en": r"^Notebook: notebook/en/([\w.-]+)(?:#(\S+))?.*$"}
+
+pt, en = slides("pt-BR"), slides("en")
+check("deck", "number of slides", len(pt), len(en))
+for n, (a, b) in enumerate(zip(pt, en), 1):
+    (va, na), (vb, nb) = split_notes(a), split_notes(b)
+    where = f"slide {n}"
+    pa, pb = re.search(POINTER["pt-BR"], na, re.M), re.search(POINTER["en"], nb, re.M)
+    if pa and pb:
+        check(where, "file in the pointer", pa[1], pb[1])
+        na, nb = na.replace(pa[0], ""), nb.replace(pb[0], "")
+    else:
+        errors.append(f"{where}: notes without a pointer to the notebook")
+    check(where, "numbers", numbers(va), numbers(vb))
+    check(where, "numbers in the notes", numbers(na), numbers(nb))
+    check(where, "number of notes", count(r"^- ", na), count(r"^- ", nb))
+    classes = r'class="[^"]*"|_class: .*'
+    check(where, "classes", re.findall(classes, va), re.findall(classes, vb))
+    shape = r"<(?:path|rect|circle|ellipse|line)\b[^>]*>"
+    if re.findall(shape, va) != re.findall(shape, vb):
+        errors.append(f"{where}: the shapes in the drawing differ")
+    check(where, "code", code(va), code(vb))
+    check(where, "table rows", count(r"^\|", va), count(r"^\|", vb))
+
+for lang, deck in (("pt-BR", pt), ("en", en)):
+    for n, s in enumerate(deck, 1):
+        m = re.search(POINTER[lang], split_notes(s)[1], re.M)
+        if not m:
+            continue
+        target = ROOT / "notebook" / lang / m[1]
+        if not target.exists():
+            warn_missing(target)
+        elif m[2] and m[2] not in {slug(t) for _, t in headings(target)}:
+            errors.append(f"slide {n}: {target.relative_to(ROOT)} has no section #{m[2]}")
+
+for name in sorted({p.name for d in (PT, EN) for p in d.glob("*.md")}):
+    a, b = PT / name, EN / name
+    if not (a.exists() and b.exists()):
+        warn_missing(b if a.exists() else a)
+        continue
+    ta, tb = a.read_text(encoding="utf-8"), b.read_text(encoding="utf-8")
+    check(name, "heading levels", [h for h, _ in headings(a)], [h for h, _ in headings(b)])
+    check(name, "numbers", numbers(ta), numbers(tb))
+    link = r"\]\((https?://[^)\s]+)"
+    check(name, "external links", Counter(re.findall(link, ta)), Counter(re.findall(link, tb)))
+    block = r"\n\n> \*\*"  # only the start of a block: bold in the middle depends on line wrapping
+    check(name, "highlighted blocks", count(block, ta), count(block, tb))
+    check(name, "table rows", count(r"^\|", ta), count(r"^\|", tb))
+
+for x in warnings:
+    print("warning:", x)
+for x in errors:
+    print("✗", x)
+print("✓ The two versions match." if not errors else f"{len(errors)} difference(s).")
+sys.exit(bool(errors))

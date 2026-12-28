@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Exports one PNG per slide, for visual review (clipped text, contrast).
+# Usage: bin/pngs [output-folder] [en|pt-BR]   (default: build/png pt-BR)
+# In English: bin/pngs build/png-en en
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+OUT="${1:-build/png}"
+DECK_LANG="${2:-pt-BR}"
+mkdir -p "$OUT"
+export CHROME_PATH="${CHROME_PATH:-/usr/bin/google-chrome}"
+npx --yes -p node@24 -p @marp-team/marp-cli@4.5.1 -- marp "slides/$DECK_LANG/testing.md" \
+  --images png --allow-local-files -o "$OUT/s.png" </dev/null
+echo "✓ PNGs in $OUT/"

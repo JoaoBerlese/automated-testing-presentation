@@ -1,0 +1,9 @@
+node_modules/
+build/
+.DS_Store
+labs/**/build/
+
+# Private notes never enter this repository
+CLAUDE.local.md
+.claude/settings.local.json
+privado/

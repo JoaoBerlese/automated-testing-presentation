@@ -1,0 +1,873 @@
+{
+ "reference": "Python 3.12.3 round()",
+ "cases": [
+  {
+   "input": -5.5,
+   "python": -6
+  },
+  {
+   "input": -4.5,
+   "python": -4
+  },
+  {
+   "input": -3.5,
+   "python": -4
+  },
+  {
+   "input": -2.5,
+   "python": -2
+  },
+  {
+   "input": -1.5,
+   "python": -2
+  },
+  {
+   "input": -0.5,
+   "python": 0
+  },
+  {
+   "input": 0.5,
+   "python": 0
+  },
+  {
+   "input": 1.5,
+   "python": 2
+  },
+  {
+   "input": 2.5,
+   "python": 2
+  },
+  {
+   "input": 3.5,
+   "python": 4
+  },
+  {
+   "input": 4.5,
+   "python": 4
+  },
+  {
+   "input": 5.5,
+   "python": 6
+  },
+  {
+   "input": 0.49999999999999994,
+   "python": 0
+  },
+  {
+   "input": -0.49999999999999994,
+   "python": 0
+  },
+  {
+   "input": 2.4999,
+   "python": 2
+  },
+  {
+   "input": 2.5001,
+   "python": 3
+  },
+  {
+   "input": 1000000000000000.5,
+   "python": 1000000000000000
+  },
+  {
+   "input": -761.76,
+   "python": -762
+  },
+  {
+   "input": 5.032,
+   "python": 5
+  },
+  {
+   "input": 23.645,
+   "python": 24
+  },
+  {
+   "input": 720.001,
+   "python": 720
+  },
+  {
+   "input": -794.726,
+   "python": -795
+  },
+  {
+   "input": -553.431,
+   "python": -553
+  },
+  {
+   "input": 202.061,
+   "python": 202
+  },
+  {
+   "input": 113.118,
+   "python": 113
+  },
+  {
+   "input": 566.747,
+   "python": 567
+  },
+  {
+   "input": 95.623,
+   "python": 96
+  },
+  {
+   "input": 461.078,
+   "python": 461
+  },
+  {
+   "input": 536.231,
+   "python": 536
+  },
+  {
+   "input": 502.052,
+   "python": 502
+  },
+  {
+   "input": 173.042,
+   "python": 173
+  },
+  {
+   "input": -520.132,
+   "python": -520
+  },
+  {
+   "input": 228.409,
+   "python": 228
+  },
+  {
+   "input": -778.527,
+   "python": -779
+  },
+  {
+   "input": 633.523,
+   "python": 634
+  },
+  {
+   "input": -100.69,
+   "python": -101
+  },
+  {
+   "input": 629.525,
+   "python": 630
+  },
+  {
+   "input": 370.356,
+   "python": 370
+  },
+  {
+   "input": 358.778,
+   "python": 359
+  },
+  {
+   "input": -579.551,
+   "python": -580
+  },
+  {
+   "input": -496.974,
+   "python": -497
+  },
+  {
+   "input": 959.825,
+   "python": 960
+  },
+  {
+   "input": 858.635,
+   "python": 859
+  },
+  {
+   "input": 610.272,
+   "python": 610
+  },
+  {
+   "input": 999.312,
+   "python": 999
+  },
+  {
+   "input": 27.175,
+   "python": 27
+  },
+  {
+   "input": -847.36,
+   "python": -847
+  },
+  {
+   "input": -319.211,
+   "python": -319
+  },
+  {
+   "input": 114.901,
+   "python": 115
+  },
+  {
+   "input": -415.756,
+   "python": -416
+  },
+  {
+   "input": -85.104,
+   "python": -85
+  },
+  {
+   "input": 752.95,
+   "python": 753
+  },
+  {
+   "input": 407.951,
+   "python": 408
+  },
+  {
+   "input": 154.847,
+   "python": 155
+  },
+  {
+   "input": -950.521,
+   "python": -951
+  },
+  {
+   "input": 421.725,
+   "python": 422
+  },
+  {
+   "input": -272.916,
+   "python": -273
+  },
+  {
+   "input": -155.565,
+   "python": -156
+  },
+  {
+   "input": -202.453,
+   "python": -202
+  },
+  {
+   "input": 171.436,
+   "python": 171
+  },
+  {
+   "input": -3.09,
+   "python": -3
+  },
+  {
+   "input": -767.104,
+   "python": -767
+  },
+  {
+   "input": 12.717,
+   "python": 13
+  },
+  {
+   "input": 500.294,
+   "python": 500
+  },
+  {
+   "input": 200.33,
+   "python": 200
+  },
+  {
+   "input": -17.939,
+   "python": -18
+  },
+  {
+   "input": 833.509,
+   "python": 834
+  },
+  {
+   "input": -482.713,
+   "python": -483
+  },
+  {
+   "input": -160.068,
+   "python": -160
+  },
+  {
+   "input": 852.466,
+   "python": 852
+  },
+  {
+   "input": -41.62,
+   "python": -42
+  },
+  {
+   "input": 35.974,
+   "python": 36
+  },
+  {
+   "input": -949.248,
+   "python": -949
+  },
+  {
+   "input": -550.95,
+   "python": -551
+  },
+  {
+   "input": -742.002,
+   "python": -742
+  },
+  {
+   "input": -902.225,
+   "python": -902
+  },
+  {
+   "input": 409.325,
+   "python": 409
+  },
+  {
+   "input": 773.649,
+   "python": 774
+  },
+  {
+   "input": -794.847,
+   "python": -795
+  },
+  {
+   "input": 244.619,
+   "python": 245
+  },
+  {
+   "input": -59.919,
+   "python": -60
+  },
+  {
+   "input": -35.774,
+   "python": -36
+  },
+  {
+   "input": -542.145,
+   "python": -542
+  },
+  {
+   "input": 771.842,
+   "python": 772
+  },
+  {
+   "input": 253.341,
+   "python": 253
+  },
+  {
+   "input": -86.407,
+   "python": -86
+  },
+  {
+   "input": -61.188,
+   "python": -61
+  },
+  {
+   "input": 858.929,
+   "python": 859
+  },
+  {
+   "input": 974.451,
+   "python": 974
+  },
+  {
+   "input": 91.265,
+   "python": 91
+  },
+  {
+   "input": 119.592,
+   "python": 120
+  },
+  {
+   "input": 339.508,
+   "python": 340
+  },
+  {
+   "input": -384.745,
+   "python": -385
+  },
+  {
+   "input": 599.604,
+   "python": 600
+  },
+  {
+   "input": 3.799,
+   "python": 4
+  },
+  {
+   "input": -42.214,
+   "python": -42
+  },
+  {
+   "input": 768.9,
+   "python": 769
+  },
+  {
+   "input": -133.866,
+   "python": -134
+  },
+  {
+   "input": -411.252,
+   "python": -411
+  },
+  {
+   "input": -461.928,
+   "python": -462
+  },
+  {
+   "input": -933.781,
+   "python": -934
+  },
+  {
+   "input": 311.285,
+   "python": 311
+  },
+  {
+   "input": 194.546,
+   "python": 195
+  },
+  {
+   "input": -83.545,
+   "python": -84
+  },
+  {
+   "input": 45.778,
+   "python": 46
+  },
+  {
+   "input": -20.965,
+   "python": -21
+  },
+  {
+   "input": 843.019,
+   "python": 843
+  },
+  {
+   "input": -479.779,
+   "python": -480
+  },
+  {
+   "input": -28.862,
+   "python": -29
+  },
+  {
+   "input": 22.534,
+   "python": 23
+  },
+  {
+   "input": 652.347,
+   "python": 652
+  },
+  {
+   "input": 615.919,
+   "python": 616
+  },
+  {
+   "input": 115.676,
+   "python": 116
+  },
+  {
+   "input": 814.532,
+   "python": 815
+  },
+  {
+   "input": 662.806,
+   "python": 663
+  },
+  {
+   "input": -366.686,
+   "python": -367
+  },
+  {
+   "input": 833.623,
+   "python": 834
+  },
+  {
+   "input": -803.252,
+   "python": -803
+  },
+  {
+   "input": 378.666,
+   "python": 379
+  },
+  {
+   "input": 570.168,
+   "python": 570
+  },
+  {
+   "input": 30.347,
+   "python": 30
+  },
+  {
+   "input": -94.159,
+   "python": -94
+  },
+  {
+   "input": 930.536,
+   "python": 931
+  },
+  {
+   "input": 934.536,
+   "python": 935
+  },
+  {
+   "input": 684.88,
+   "python": 685
+  },
+  {
+   "input": -41.708,
+   "python": -42
+  },
+  {
+   "input": -871.41,
+   "python": -871
+  },
+  {
+   "input": -467.068,
+   "python": -467
+  },
+  {
+   "input": -3.158,
+   "python": -3
+  },
+  {
+   "input": -806.675,
+   "python": -807
+  },
+  {
+   "input": 495.103,
+   "python": 495
+  },
+  {
+   "input": -177.378,
+   "python": -177
+  },
+  {
+   "input": -101.21,
+   "python": -101
+  },
+  {
+   "input": -971.935,
+   "python": -972
+  },
+  {
+   "input": -999.572,
+   "python": -1000
+  },
+  {
+   "input": 161.28,
+   "python": 161
+  },
+  {
+   "input": 864.357,
+   "python": 864
+  },
+  {
+   "input": -833.869,
+   "python": -834
+  },
+  {
+   "input": 587.541,
+   "python": 588
+  },
+  {
+   "input": -504.325,
+   "python": -504
+  },
+  {
+   "input": 242.149,
+   "python": 242
+  },
+  {
+   "input": 503.71,
+   "python": 504
+  },
+  {
+   "input": 912.734,
+   "python": 913
+  },
+  {
+   "input": 336.954,
+   "python": 337
+  },
+  {
+   "input": 270.817,
+   "python": 271
+  },
+  {
+   "input": -690.478,
+   "python": -690
+  },
+  {
+   "input": -373.115,
+   "python": -373
+  },
+  {
+   "input": 166.131,
+   "python": 166
+  },
+  {
+   "input": 539.056,
+   "python": 539
+  },
+  {
+   "input": 899.871,
+   "python": 900
+  },
+  {
+   "input": -16.022,
+   "python": -16
+  },
+  {
+   "input": 440.945,
+   "python": 441
+  },
+  {
+   "input": -730.271,
+   "python": -730
+  },
+  {
+   "input": -554.145,
+   "python": -554
+  },
+  {
+   "input": 175.869,
+   "python": 176
+  },
+  {
+   "input": 916.555,
+   "python": 917
+  },
+  {
+   "input": 751.988,
+   "python": 752
+  },
+  {
+   "input": 9.443,
+   "python": 9
+  },
+  {
+   "input": -831.134,
+   "python": -831
+  },
+  {
+   "input": 337.11,
+   "python": 337
+  },
+  {
+   "input": 870.112,
+   "python": 870
+  },
+  {
+   "input": 566.876,
+   "python": 567
+  },
+  {
+   "input": 830.032,
+   "python": 830
+  },
+  {
+   "input": -387.991,
+   "python": -388
+  },
+  {
+   "input": -175.922,
+   "python": -176
+  },
+  {
+   "input": 615.99,
+   "python": 616
+  },
+  {
+   "input": 40.062,
+   "python": 40
+  },
+  {
+   "input": -606.606,
+   "python": -607
+  },
+  {
+   "input": -971.736,
+   "python": -972
+  },
+  {
+   "input": -787.732,
+   "python": -788
+  },
+  {
+   "input": 775.542,
+   "python": 776
+  },
+  {
+   "input": -897.249,
+   "python": -897
+  },
+  {
+   "input": -305.964,
+   "python": -306
+  },
+  {
+   "input": -293.194,
+   "python": -293
+  },
+  {
+   "input": 539.067,
+   "python": 539
+  },
+  {
+   "input": -948.42,
+   "python": -948
+  },
+  {
+   "input": 20.776,
+   "python": 21
+  },
+  {
+   "input": -344.48,
+   "python": -344
+  },
+  {
+   "input": -392.657,
+   "python": -393
+  },
+  {
+   "input": -347.915,
+   "python": -348
+  },
+  {
+   "input": -757.254,
+   "python": -757
+  },
+  {
+   "input": 897.564,
+   "python": 898
+  },
+  {
+   "input": 143.236,
+   "python": 143
+  },
+  {
+   "input": 609.877,
+   "python": 610
+  },
+  {
+   "input": -692.219,
+   "python": -692
+  },
+  {
+   "input": 39.227,
+   "python": 39
+  },
+  {
+   "input": -132.785,
+   "python": -133
+  },
+  {
+   "input": -327.162,
+   "python": -327
+  },
+  {
+   "input": 196.439,
+   "python": 196
+  },
+  {
+   "input": 356.997,
+   "python": 357
+  },
+  {
+   "input": -860.983,
+   "python": -861
+  },
+  {
+   "input": -201.686,
+   "python": -202
+  },
+  {
+   "input": -609.012,
+   "python": -609
+  },
+  {
+   "input": 842.911,
+   "python": 843
+  },
+  {
+   "input": -909.527,
+   "python": -910
+  },
+  {
+   "input": 89.533,
+   "python": 90
+  },
+  {
+   "input": 677.961,
+   "python": 678
+  },
+  {
+   "input": -96.358,
+   "python": -96
+  },
+  {
+   "input": 509.419,
+   "python": 509
+  },
+  {
+   "input": -622.941,
+   "python": -623
+  },
+  {
+   "input": 421.891,
+   "python": 422
+  },
+  {
+   "input": 755.634,
+   "python": 756
+  },
+  {
+   "input": -741.72,
+   "python": -742
+  },
+  {
+   "input": 59.873,
+   "python": 60
+  },
+  {
+   "input": 570.818,
+   "python": 571
+  },
+  {
+   "input": 33.705,
+   "python": 34
+  },
+  {
+   "input": 913.175,
+   "python": 913
+  },
+  {
+   "input": -679.219,
+   "python": -679
+  },
+  {
+   "input": 688.749,
+   "python": 689
+  },
+  {
+   "input": -220.057,
+   "python": -220
+  },
+  {
+   "input": -149.291,
+   "python": -149
+  },
+  {
+   "input": -171.826,
+   "python": -172
+  },
+  {
+   "input": -842.682,
+   "python": -843
+  },
+  {
+   "input": -390.181,
+   "python": -390
+  },
+  {
+   "input": -311.868,
+   "python": -312
+  },
+  {
+   "input": -473.113,
+   "python": -473
+  },
+  {
+   "input": -4.795,
+   "python": -5
+  }
+ ]
+}
