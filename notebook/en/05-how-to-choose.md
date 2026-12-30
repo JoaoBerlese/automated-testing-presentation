@@ -163,7 +163,7 @@ as an example, not as a rule.
 
 "The right test, in the right place, in the right amount":
 
-- **right test:** the expected value comes from outside the code;
+- **right test:** it checks what the rule says, not what the code does;
 - **right place:** the lowest level that catches the error;
 - **right amount:** more where the risk is high.
 

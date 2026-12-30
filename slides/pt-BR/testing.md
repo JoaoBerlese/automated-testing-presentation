@@ -1579,7 +1579,7 @@ Caderno: notebook/pt-BR/05-how-to-choose.md#antes-de-escrever-o-teste-quatro-per
 
 # O teste certo, no lugar certo,<br>na medida certa
 
-**Certo:** o esperado vem de fora do código.<br>**No lugar:** o nível mais baixo que pega o erro.<br>**Na medida:** mais onde o risco é alto.
+**Certo:** confere o que a regra manda, não o que o código faz.<br>**No lugar:** o nível mais baixo que pega o erro.<br>**Na medida:** mais onde o risco é alto.
 
 <!--
 Caderno: notebook/pt-BR/05-how-to-choose.md#encerramento

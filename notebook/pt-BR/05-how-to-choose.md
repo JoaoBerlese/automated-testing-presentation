@@ -173,7 +173,7 @@ refactoring. É um app pequeno, de uma pessoa: serve de exemplo, não de regra.
 
 "O teste certo, no lugar certo, na medida certa":
 
-- **certo:** o esperado vem de fora do código;
+- **certo:** confere o que a regra manda, não o que o código faz;
 - **no lugar:** o nível mais baixo que pega o erro;
 - **na medida:** mais onde o risco é alto.
 

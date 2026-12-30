@@ -1579,7 +1579,7 @@ Notebook: notebook/en/05-how-to-choose.md#before-writing-the-test-four-questions
 
 # The right test, in the right place,<br>in the right amount
 
-**Right test:** the expected value comes from outside the code.<br>**Right place:** the lowest level that catches the error.<br>**Right amount:** more where the risk is high.
+**Right test:** it checks what the rule says, not what the code does.<br>**Right place:** the lowest level that catches the error.<br>**Right amount:** more where the risk is high.
 
 <!--
 Notebook: notebook/en/05-how-to-choose.md#closing
